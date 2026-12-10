@@ -37,6 +37,32 @@ Host: localhost:9000
 Authorization: Bearer <accessToken>
 ```
 
+**Example response with fictional data / Exemplo de resposta com dados fictícios** (200 OK)
+
+~~~json
+{
+  "Tarefas": [
+    {
+      "id": 1,
+      "titulo": "Revisar o README",
+      "descricao": "Conferir o exemplo de paginação.",
+      "statustarefa": "P",
+      "usuarioId": 7,
+      "nome": "Pessoa de demonstração",
+      "email": "demo@example.test",
+      "statususuario": "S",
+      "criadoEm": "2025-10-21T12:00:00.000Z",
+      "atualizadoEm": "2025-10-21T12:00:00.000Z"
+    }
+  ],
+  "Records": 1
+}
+~~~
+
+**EN** — Tarefas is the list for the current page. Records is the total number of tasks in the database.
+
+**PT-BR** — Tarefas contém a página solicitada. Records é a quantidade total de tarefas no banco.
+
 ## Local setup · Execução local
 
 **EN** — Install Delphi with FireDAC and the dependencies listed in [boss.json](boss.json). Configure a development database, a test user, and a local JWT signing key for your environment. Open [main.dpr](main.dpr), build, and run the project. The API listens on port `9000`. Database provisioning is required before testing the endpoints.
