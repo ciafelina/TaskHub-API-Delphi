@@ -1,135 +1,48 @@
-# 🏗️ TaskHub API Delphi
+# TaskHub API Delphi
 
-![GitHub stars](https://img.shields.io/github/stars/ciafelina/TaskHub-API-Delphi?style=social)  
-![License](https://img.shields.io/github/license/ciafelina/TaskHub-API-Delphi)  
+[Português (Brasil)](#português-brasil)
 
-> Uma API RESTful para gerenciamento de tarefas, construída com Horse e Delphi.
+TaskHub is a REST API for managing users and tasks. It demonstrates how a Delphi console application exposes JSON endpoints with Horse, protects routes with JWT, and accesses a relational database through FireDAC.
 
----
+- Sign in to obtain access and refresh tokens.
+- Create, list, retrieve, update, and delete users and tasks.
+- Page, sort, and filter list results.
 
-## ✨ Funcionalidades principais
+## Português (Brasil)
 
-- ✅ Autenticação via JSON Web Token (JWT)  
-- 🔒 Rotas protegidas para usuários e tarefas  
-- 📋 Listagem paginada, ordenação e filtragem de dados  
-- 🛠️ Operações CRUD completas para usuários e tarefas  
+O TaskHub é uma API REST de gerenciamento de usuários e tarefas. O projeto mostra como uma aplicação console em Delphi expõe rotas JSON com Horse, protege o acesso com JWT e usa FireDAC para consultar o banco.
 
----
+- Autenticação com tokens de acesso e renovação.
+- Cadastro, consulta, edição e exclusão de usuários e tarefas.
+- Listagens com paginação, ordenação e filtros.
 
-## 📁 Estrutura do projeto
+## API
 
+| Method / Método | Route / Rota | Purpose / Finalidade |
+| --- | --- | --- |
+| POST | `/Login` | Sign in / Entrar |
+| GET | `/refrash-token` | Refresh the session / Renovar a sessão |
+| GET, POST | `/Usuarios` | List or create users / Listar ou cadastrar usuários |
+| GET, PUT, DELETE | `/Usuarios/:id` | Read, update, or delete a user / Consultar, editar ou excluir um usuário |
+| GET, POST | `/Tarefas` | List or create tasks / Listar ou cadastrar tarefas |
+| GET, PUT, DELETE | `/Tarefas/:id` | Read, update, or delete a task / Consultar, editar ou excluir uma tarefa |
 
----
+Send a JSON object with `email`, `name`, and `password` to `POST /Login`. Use the returned `accessToken` for protected routes and the `refreshToken` as the Bearer token for the refresh route.
 
-## 🚀 Como iniciar
+Envie `email`, `name` e `password` em JSON para `POST /Login`. Use o `accessToken` nas rotas protegidas e o `refreshToken` como Bearer na rota de renovação.
 
-### Pré-requisitos
+```http
+GET /Tarefas?limit=10&offset=0 HTTP/1.1
+Host: localhost:9000
+Authorization: Bearer <accessToken>
+```
 
-- Delphi (versão compatível)  
-- Componentes exigidos instalados (Horse, FireDAC, etc)  
-- Banco de dados configurado conforme seu ambiente  
+## Local setup · Execução local
 
-### Passos
+**EN** — Install Delphi with FireDAC and the dependencies listed in [boss.json](boss.json). Configure a development database, a test user, and a local JWT signing key for your environment. Open [main.dpr](main.dpr), build, and run the project. The API listens on port `9000`. Database provisioning is required before testing the endpoints.
 
-```bash
-# Clone o repositório
-git clone https://github.com/ciafelina/TaskHub-API-Delphi.git
-cd TaskHub-API-Delphi
+**PT-BR** — Instale o Delphi com FireDAC e as dependências do [boss.json](boss.json). Configure um banco de desenvolvimento, um usuário de teste e uma chave JWT local. Abra [main.dpr](main.dpr), compile e execute o projeto. A API escuta na porta `9000`. Prepare o banco antes de testar as rotas.
 
-# Abra o projeto no Delphi
-# Compile e execute o projeto `main.dpr`
+The [controllers](controller), [data module](DAO), and [shared helpers](Utils) contain the route, database, and utility code respectively.
 
----
-
-## 🚀 Como iniciar
-
-### Pré-requisitos
-
-- Delphi (versão compatível)  
-- Componentes exigidos instalados (Horse, FireDAC, etc)  
-- Banco de dados configurado conforme seu ambiente  
-
-### Passos
-
-```bash
-# Clone o repositório
-git clone https://github.com/ciafelina/TaskHub-API-Delphi.git
-cd TaskHub-API-Delphi
-
-# Abra o projeto no Delphi
-# Compile e execute o projeto `main.dpr`
-🧰 Uso da API
-Autenticação
-
-Para acessar rotas protegidas, você precisa obter um token:
-
-Login
-POST /Login
-Corpo JSON:
-{
-  "email": "seu_email@exemplo.com",
-  "name": "Nome do Usuário",
-  "password": "sua_senha"
-}
-Retorno (200 OK):
-{
-  "accessToken": "ey...",
-  "refreshToken": "ey..."
-}
-Renovar Token
-GET /refrash-token
-Cabeçalho: Authorization: Bearer <refreshToken>
-Retorno: novo accessToken + refreshToken
-
-| Método        | Rota            | Descrição                  |
-| ------------- | --------------- | -------------------------- |
-| GET           | `/Usuarios`     | Lista todos os usuários    |
-| GET           | `/Usuarios/:id` | Busca usuário por ID       |
-| POST          | `/Usuarios`     | Cria novo usuário          |
-| PUT           | `/Usuarios/:id` | Atualiza usuário existente |
-| DELETE        | `/Usuarios/:id` | Remove usuário             |
-| ([GitHub][1]) |                 |                            |
-
-[1]: https://github.com/ciafelina/TaskHub-API-Delphi.git "GitHub - ciafelina/TaskHub-API-Delphi: RESTful API for task management, built with Delphi and Horse."
-
-
-| Método        | Rota           | Descrição                     |
-| ------------- | -------------- | ----------------------------- |
-| GET           | `/Tarefas`     | Lista tarefas (com paginação) |
-| GET           | `/Tarefas/:id` | Busca tarefa por ID           |
-| POST          | `/Tarefas`     | Cria nova tarefa              |
-| PUT           | `/Tarefas/:id` | Atualiza tarefa existente     |
-| DELETE        | `/Tarefas/:id` | Remove tarefa                 |
-| ([GitHub][1]) |                |                               |
-
-[1]: https://github.com/ciafelina/TaskHub-API-Delphi.git "GitHub - ciafelina/TaskHub-API-Delphi: RESTful API for task management, built with Delphi and Horse."
-
-Parâmetros de listagem
-
-limit: número máximo de registros por página (padrão: 10)
-
-offset: índice inicial da página (padrão: 0)
-
-sort: ordenação, ex: campo,asc;outro,desc
-
-Filtros disponíveis:
-
-Para Usuários: id, nome, email, Status
-
-Para Tarefas: id, titulo, descricao, StatusTarefa, usuario_id, nome, email, StatusUsuario
-
-🧩 Tecnologias usadas
-
-Delphi
-
-Horse framework
-
-FireDAC / banco de dados relacional (configurado conforme ambiente)
-
-JWT (JSON Web Token) para autenticação
-
-🧑‍💻 Autor
-
-Jose Thiago da Costa Marques
-GitHub – ciafelina
-
+As [rotas](controller), o [módulo de dados](DAO) e as [rotinas compartilhadas](Utils) ficam nessas pastas.
